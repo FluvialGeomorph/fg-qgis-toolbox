@@ -23,6 +23,10 @@ p.add_argument("--input", type=Path, help="Required for existing-data tools; abs
 p.add_argument("--start-context", action="store_true", help="Qualify a new-study draft without input data")
 p.add_argument("--boundary-context", action="store_true", help="Qualify attaching an explicit Study Area boundary")
 p.add_argument("--streams-context", action="store_true", help="Qualify initial Study Stream definition")
+p.add_argument("--analysis-reference-context", action="store_true", help="Qualify saved analysis choices and schema-2 client compatibility")
+p.add_argument("--terrain-evidence-context", action="store_true", help="Qualify retained supporting files and schema-4 compatibility")
+p.add_argument("--terrain-processing-context", action="store_true", help="Qualify ordered preparation CSV transport and schema-5 compatibility")
+p.add_argument("--terrain-source-context", action="store_true", help="Qualify attributed terrain source-use and schema-3 compatibility")
 p.add_argument("--terrain-metadata-context", action="store_true", help="Qualify terrain metadata recording")
 p.add_argument("--event-terrain-context", action="store_true", help="Qualify explicit terrain association")
 p.add_argument("--survey-event-context", action="store_true", help="Qualify recording an acquired Survey Event")
@@ -43,6 +47,14 @@ p.add_argument("--study-context", action="store_true",
 p.add_argument("--revise-context", action="store_true",
                help="Test name/note editing and new-file reporting on a copied context folder")
 a = p.parse_args()
+if a.terrain_processing_context and (any(value for key, value in vars(a).items() if key.endswith("_context") and key != "terrain_processing_context") or a.prepare_desktop_trial or a.isolate_r_spatial_env or a.report_view or a.terrain_references):
+    p.error("Terrain preparation qualification uses its own isolated mode")
+if a.terrain_evidence_context and (a.terrain_source_context or a.analysis_reference_context or a.terrain_metadata_context or a.event_terrain_context or a.survey_event_context or a.reach_areas_context or a.reaches_context or a.streams_context or a.boundary_context or a.start_context or a.study_context or a.revise_context or a.prepare_desktop_trial or a.isolate_r_spatial_env or a.report_view or a.terrain_references):
+    p.error("Retained evidence qualification uses its own isolated mode")
+if a.terrain_source_context and (a.analysis_reference_context or a.terrain_metadata_context or a.event_terrain_context or a.survey_event_context or a.reach_areas_context or a.reaches_context or a.streams_context or a.boundary_context or a.start_context or a.study_context or a.revise_context or a.prepare_desktop_trial or a.isolate_r_spatial_env or a.report_view or a.terrain_references):
+    p.error("Terrain source-use qualification uses its own isolated mode")
+if a.analysis_reference_context and (a.terrain_metadata_context or a.event_terrain_context or a.survey_event_context or a.reach_areas_context or a.reaches_context or a.streams_context or a.boundary_context or a.start_context or a.study_context or a.revise_context or a.prepare_desktop_trial or a.isolate_r_spatial_env or a.report_view or a.terrain_references):
+    p.error("Analysis reference qualification uses its own isolated mode")
 if a.terrain_references and (not a.study_context or a.revise_context or a.prepare_desktop_trial):
     p.error("Terrain reference qualification requires read-only --study-context, not editing or desktop preparation")
 if a.terrain_metadata_context and (a.event_terrain_context or a.survey_event_context or a.reach_areas_context or a.reaches_context or a.streams_context or a.boundary_context or a.start_context or a.study_context or a.revise_context or a.prepare_desktop_trial or a.isolate_r_spatial_env or a.report_view):
@@ -153,6 +165,10 @@ QgsApplication.processingRegistry().addProvider(provider)
 print("R Provider registered", flush=True)
 scripts = a.r_library.resolve() / "fgqgis/rscripts"
 source_script = Path(__file__).resolve().parents[2] / "inst/rscripts" / (
+    "fg_record_terrain_processing.rsx" if a.terrain_processing_context else
+    "fg_retain_terrain_evidence.rsx" if a.terrain_evidence_context else
+    "fg_record_terrain_source.rsx" if a.terrain_source_context else
+    "fg_record_analysis_reference.rsx" if a.analysis_reference_context else
     "fg_record_terrain_metadata.rsx" if a.terrain_metadata_context else
     "fg_associate_event_terrain.rsx" if a.event_terrain_context else
     "fg_record_survey_event.rsx" if a.survey_event_context else
@@ -174,6 +190,10 @@ provider.refreshAlgorithms()
 print("Script folders: " + str(RUtils.script_folders()), flush=True)
 print("Algorithms: " + str([x.id() for x in provider.algorithms()]), flush=True)
 algorithm = QgsApplication.processingRegistry().algorithmById(
+    "r:fgrecordterrainprocessing" if a.terrain_processing_context else
+    "r:fgretainterrainevidence" if a.terrain_evidence_context else
+    "r:fgrecordterrainsource" if a.terrain_source_context else
+    "r:fgrecordanalysisreference" if a.analysis_reference_context else
     "r:fgrecordterrainmetadata" if a.terrain_metadata_context else
     "r:fgassociateeventterrain" if a.event_terrain_context else
     "r:fgrecordsurveyevent" if a.survey_event_context else
@@ -193,8 +213,10 @@ record = {"qgis": Qgis.QGIS_VERSION, "provider": plugin_version(),
           "parameters": [x.name() for x in algorithm.parameterDefinitions()],
           "cases": []}
 record["removed_r_environment_keys"] = []
-if a.start_context or a.boundary_context or a.streams_context or a.reaches_context or a.reach_areas_context or a.survey_event_context or a.event_terrain_context or a.terrain_metadata_context or (a.prepare_desktop_trial and a.revise_context):
-    assert record["provider"] == "4.1.0-fg-text1", "Editing trial requires the qualified text-transport candidate"
+if a.terrain_source_context or a.terrain_evidence_context or a.terrain_processing_context:
+    assert record["provider"] == "4.1.0-fg-types1", "Source-use trial requires the qualified native parameter-view candidate"
+if a.analysis_reference_context or a.start_context or a.boundary_context or a.streams_context or a.reaches_context or a.reach_areas_context or a.survey_event_context or a.event_terrain_context or a.terrain_metadata_context or (a.prepare_desktop_trial and a.revise_context):
+    assert record["provider"] in ("4.1.0-fg-text1", "4.1.0-fg-types1"), "Editing trial requires an identified text-transport candidate"
 if a.isolate_r_spatial_env:
     for key in ("GDAL_DRIVER_PATH", "GDAL_DATA", "PROJ_LIB", "PROJ_DATA"):
         if key in os.environ:
@@ -203,7 +225,7 @@ if a.isolate_r_spatial_env:
 (root / "help.html").write_text(algorithm.shortHelpString(), encoding="utf-8")
 assert not algorithm.error, algorithm.error
 assert record["help_present"]
-assert record["parameters"] == (["INPUT", "EVENT_ID", "VERTICAL_UNIT", "VERTICAL_REFERENCE", "EVIDENCE", "ANALYST", "MANIFEST", "CONTEXT", "OUTPUT"] if a.terrain_metadata_context else ["INPUT", "EVENT_ID", "TERRAIN", "EVIDENCE", "ANALYST", "MANIFEST", "CONTEXT", "OUTPUT"] if a.event_terrain_context else ["INPUT", "REACH_ID", "ACQUIRED_DATE", "SOURCE_REFERENCE", "EVIDENCE", "CONTEXT", "OUTPUT"] if a.survey_event_context else ["INPUT", "AREAS", "AREA_LAYER", "ID_FIELD", "RATIONALE", "CONTEXT", "OUTPUT"] if a.reach_areas_context else ["INPUT", "STREAM_NAME", "REACH_NAMES", "REACH_SOURCE", "SOURCE_LAYER", "NAME_FIELD", "PARENT_FIELD", "RATIONALE", "CONTEXT", "OUTPUT"] if a.reaches_context else
+assert record["parameters"] == (["INPUT", "PROCESSING_ID", "ASSOCIATION_ID", "STEPS", "BASIS", "EVIDENCE_ID", "QUALIFICATIONS", "ANALYST", "REPORT_VIEW", "CONTEXT", "OUTPUT"] if a.terrain_processing_context else ["INPUT", "EVIDENCE_ID", "ASSOCIATION_ID", "SOURCE_FILE", "KIND", "DESCRIPTION", "SOURCE_REFERENCE", "QUALIFICATIONS", "ANALYST", "REPORT_VIEW", "CONTEXT", "OUTPUT"] if a.terrain_evidence_context else ["INPUT", "ASSOCIATION_ID", "ARTIFACT_ID", "SOURCE_CATALOG", "SOURCE_RECORD_ID", "SOURCE_SNAPSHOT", "SOURCE_DESCRIPTION", "SOURCE_VERSION", "STATUS", "BASIS", "EVIDENCE", "ANALYST", "REPORT_VIEW", "CONTEXT", "OUTPUT"] if a.terrain_source_context else ["INPUT", "COMPONENT", "VALUE", "BASIS", "EVIDENCE", "ANALYST", "REPORT_VIEW", "CONTEXT", "OUTPUT"] if a.analysis_reference_context else ["INPUT", "EVENT_ID", "VERTICAL_UNIT", "VERTICAL_REFERENCE", "EVIDENCE", "ANALYST", "MANIFEST", "CONTEXT", "OUTPUT"] if a.terrain_metadata_context else ["INPUT", "EVENT_ID", "TERRAIN", "EVIDENCE", "ANALYST", "MANIFEST", "CONTEXT", "OUTPUT"] if a.event_terrain_context else ["INPUT", "REACH_ID", "ACQUIRED_DATE", "SOURCE_REFERENCE", "EVIDENCE", "CONTEXT", "OUTPUT"] if a.survey_event_context else ["INPUT", "AREAS", "AREA_LAYER", "ID_FIELD", "RATIONALE", "CONTEXT", "OUTPUT"] if a.reach_areas_context else ["INPUT", "STREAM_NAME", "REACH_NAMES", "REACH_SOURCE", "SOURCE_LAYER", "NAME_FIELD", "PARENT_FIELD", "RATIONALE", "CONTEXT", "OUTPUT"] if a.reaches_context else
                                 ["INPUT", "STREAM_NAMES", "STREAM_SOURCE", "SOURCE_LAYER", "NAME_FIELD", "RATIONALE", "CONTEXT", "OUTPUT"] if a.streams_context else
                                 ["INPUT", "BOUNDARY", "BOUNDARY_LAYER", "RATIONALE", "CONTEXT", "OUTPUT"] if a.boundary_context else
                                 ["STUDY_NAME", "SCOPE_NOTES", "CONTEXT", "OUTPUT"] if a.start_context else
@@ -242,6 +264,26 @@ class Feedback(QgsProcessingFeedback):
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+if a.terrain_processing_context:
+    from qualify_terrain_processing import qualify
+    qualify(a, root, app, algorithm, record, Feedback, digest)
+    sys.exit(0)
+
+if a.terrain_evidence_context:
+    from qualify_terrain_evidence import qualify
+    qualify(a, root, app, algorithm, record, Feedback, digest)
+    sys.exit(0)
+
+if a.terrain_source_context:
+    from qualify_terrain_source import qualify
+    qualify(a, root, app, algorithm, record, Feedback, digest)
+    sys.exit(0)
+
+if a.analysis_reference_context:
+    from qualify_analysis_reference import qualify
+    qualify(a, root, app, algorithm, record, Feedback, digest)
+    sys.exit(0)
 
 if a.start_context:
     from qualify_study_start import qualify

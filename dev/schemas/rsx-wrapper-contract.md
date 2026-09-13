@@ -1,5 +1,44 @@
 # Working `.rsx` wrapper contract
 
+## Ordered terrain preparation accounts
+
+The development display name is **Document Past Terrain Processing**. Stable
+IDs, parameter declarations and data contract are unchanged. This is optional
+retrospective entry, not a checklist of required work. Operation names are free
+text, not dispatch keys or a controlled vocabulary. See the packaged
+[field guide](../../inst/templates/terrain-preparation-guide.md).
+
+`fg_record_terrain_processing.rsx` declares INPUT, PROCESSING_ID, ASSOCIATION_ID,
+STEPS (CSV file), BASIS, optional EVIDENCE_ID, multiline QUALIFICATIONS, ANALYST,
+REPORT_VIEW, CONTEXT and OUTPUT. BASIS maps 0/1 to PROJECT_RECORD/OWNER_RECOLLECTION,
+default 0; REPORT_VIEW uses the shared mapping, default 1. Blank optional evidence
+becomes NA. Scientific validation and schema-5 persistence belong to fluvgeo.
+
+STEPS uses UTF-8 CSV (optional BOM), exactly the backend's seven character columns,
+with row order preserved and empty cells mapped to NA. Literal NA remains text;
+no type inference, header repair, comment syntax, expression evaluation or row
+index is applied. CSV warnings and parse failures stop visibly. Schema/field
+validation remains in fluvgeo. The packaged header-only template is in
+`inst/templates/terrain-preparation-steps.csv`; copying the CSV as evidence is not
+implicit. See [the feature and qualification](../features/record-terrain-preparation.md).
+The native registry ID verified in the installed QGIS dialog is
+`r:fgrecordterrainprocessing`; all eleven parameters round-trip through that form.
+
+## Retained terrain supporting files
+
+`fg_retain_terrain_evidence.rsx` declares INPUT, EVIDENCE_ID, ASSOCIATION_ID,
+SOURCE_FILE (generic file), KIND, DESCRIPTION, SOURCE_REFERENCE, QUALIFICATIONS,
+ANALYST, REPORT_VIEW, CONTEXT and OUTPUT. KIND maps 0/1 to METADATA_SNAPSHOT/
+PROCESSING_RECORD, default 0; REPORT_VIEW retains the shared mapping, default 1.
+SOURCE_REFERENCE and QUALIFICATIONS are multiline text. Strict enum transport
+is the only adapter validation; copying, paths, fingerprints, claim binding and
+schema-4 persistence belong to fluvgeo. The form explicitly authorizes the backend's
+retained copy under the linked manifest folder; it is not a hidden document fetch
+or execution. See [the feature](../features/retain-terrain-evidence.md).
+The actual native-provider registry ID is `r:fgretainterrainevidence`.
+
+## Shared conventions
+
 - One user-facing algorithm per `inst/rscripts/<stable_id>.rsx`.
 - Use a stable lowercase `fg_`-prefixed name, a separate human-facing display
   name and `##FluvialGeomorph=group`. Avoid renaming IDs after publication.
@@ -134,3 +173,37 @@ fields in a new manifest/context, with attributed evidence. It preserves raster
 bytes and prior snapshots; it does not transform elevations or certify assertions.
 A shared file's metadata applies to all its event associations.
 See [the feature](../features/record-terrain-metadata.md).
+
+## Study analysis-reference choices
+
+`fg_record_analysis_reference.rsx` declares INPUT, COMPONENT, VALUE, BASIS,
+EVIDENCE, ANALYST, REPORT_VIEW, CONTEXT and OUTPUT. COMPONENT maps zero-based
+Horizontal reference / Vertical reference / Elevation unit to horizontal /
+vertical / elevation_unit. BASIS maps Project record / Owner recollection /
+Proposed to PROJECT_RECORD / OWNER_RECOLLECTION / PROPOSED, defaulting to 2.
+REPORT_VIEW uses the existing three-option mapping but defaults to 1 (definition).
+Declare trailing enum defaults explicitly. VALUE/EVIDENCE use multiline strings.
+The adapter validates only enum transport and delegates all other validation,
+schema-2 persistence and reporting to fluvgeo. See
+[the feature](../features/record-analysis-reference.md).
+
+The current local analysis-reference workflow is developer-qualified with
+4.1.0-fg-types1, which retains the earlier text/cancellation corrections and adds
+an exact native parameter-definition guard. See the
+[provider correction](../patches/r-provider-parameter-types/README.md).
+Do not compensate for malformed enum/text transport by coercing values in `.rsx`.
+
+## Attributed terrain source use
+
+`fg_record_terrain_source.rsx` declares INPUT, ASSOCIATION_ID, ARTIFACT_ID,
+SOURCE_CATALOG, SOURCE_RECORD_ID, SOURCE_SNAPSHOT, SOURCE_DESCRIPTION,
+optional SOURCE_VERSION, STATUS, BASIS, EVIDENCE, ANALYST, REPORT_VIEW,
+CONTEXT and OUTPUT. Exact IDs are supplied, not inferred from dates or filenames.
+The actual registry ID is `r:fgrecordterrainsource`, verified with the native provider.
+STATUS maps 0/1/2 to CANDIDATE/RECORDED_USE/REJECTED (default 0). BASIS maps
+0/1 to PROJECT_RECORD/OWNER_RECOLLECTION. REPORT_VIEW retains the shared 0/1/2
+mapping with default 1. SOURCE_SNAPSHOT/EVIDENCE are multiline text; optional
+NULL/NA/blank edition text maps to NA_character_, never a guessed version.
+Malformed enum or optional-version transport fails before calling the backend.
+All source-use validation and persistence belongs in fluvgeo. See the
+[feature and qualification](../features/record-terrain-source.md).

@@ -27,6 +27,14 @@ reviewed shared-backend versions; production upgrades are not automatic.
 
 ## First experimental tool
 
+**Document Past Terrain Processing** (previously Record Terrain Preparation)
+records optional, attributed accounts of how existing terrain was prepared.
+The CSV contains supported past actions, not required future steps or executable
+commands. Operation names are free text; unknown details stay blank. See the
+[analyst field guide](inst/templates/terrain-preparation-guide.md) for what to
+enter and when to skip this form. It delegates to the shared backend; no operation is executed.
+See [the workflow and qualification boundary](dev/features/record-terrain-preparation.md).
+
 **Review Stream Network GeoPackage** exposes the existing fluvgeo reader,
 validation and Terrain Development report through QGIS:
 
@@ -115,6 +123,30 @@ See [scope and verification](dev/features/associate-event-terrain.md).
 assertions for an associated terrain file. Blank fields stay unknown; raster values
 and CRS are untouched. See [the feature](dev/features/record-terrain-metadata.md).
 NoData/AOI masking percentages are not reported as quality metrics.
+
+**Record Study Analysis Reference** records one project-wide horizontal reference,
+vertical reference or elevation-unit choice with evidence and recorder attribution.
+Proposed (default), project record and owner recollection remain distinct. It works
+before terrain exists and during archive reconstruction, saving a new context and
+selected report view without transforming terrain. Schema-2 choices require a
+compatible newer backend; existing analyst profiles are not upgraded automatically.
+Repeated-run developer qualification now passes with the isolated
+4.1.0-fg-types1 provider correction. This is not a production deployment or an
+analyst usability endorsement. See
+[scope and evidence](dev/features/record-analysis-reference.md).
+
+**Record Terrain Source Use** records a candidate, attributed use account or
+rejection for an explicitly selected inventoried terrain artifact. It preserves
+unknown editions, prior snapshots and other records, then refreshes the chosen
+report. Source references are not fetched or automatically matched. Schema-3
+contexts require a compatible newer backend; no existing analyst profile is
+upgraded. See [scope and verification](dev/features/record-terrain-source.md).
+
+**Retain Terrain Evidence** preserves an explicitly selected supporting metadata
+file or processing record through the shared backend. The report shows retention
+integrity and next actions; matching bytes do not verify the account or processing
+execution. Schema-4 contexts require a compatible newer backend. See
+[scope and verification](dev/features/retain-terrain-evidence.md).
 
 ## What the first test tells us
 

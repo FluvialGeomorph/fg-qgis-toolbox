@@ -10,6 +10,14 @@ collision was [repaired and rechecked on 2026-09-09](../workflows/osgeo-proj-rep
 Interactive desktop checks still prevent deployment qualification. The upstream
 review below is retained as context.
 
+The 2026-09-13 [native parameter-view correction](../patches/r-provider-parameter-types/README.md)
+qualifies repeated analysis-reference editing in an isolated 4.1.0-fg-types1
+candidate. QGIS native definitions and their Python classes sometimes disagree;
+the correction preserves the exact native definition before provider dispatch.
+This keeps transport repair out of scientific R validation. The underlying
+binding/runtime cause and broader platform incidence remain unknown; no production
+profile or official provider release has been changed.
+
 ## Division of labor
 
 The [FG deterministic user-tooling boundary](../../../FG-architecture/dev/decisions/adr-0006-deterministic-user-tooling.md)

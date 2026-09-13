@@ -1,3 +1,36 @@
+# fgqgis 0.0.0.9018
+
+- Clarified the preparation form as Document Past Terrain Processing, with a
+  packaged field guide and explicit free-text, optional recovery guidance.
+  Stable algorithm ID, parameters, executable body and schema are unchanged.
+  Existing analyst runtimes retain their tested display name and help.
+- Added experimental Record Terrain Preparation: a thin ordered-CSV adapter to
+  the shared schema-5 account backend, with a blank packaged template. Unknown
+  details remain unknown and no described operation is executed. Existing analyst
+  runtimes remain unchanged; related help records the schema-5 reader requirement.
+
+# fgqgis 0.0.0.9017
+
+- Added experimental Retain Terrain Evidence: thin file selection and attribution
+  for the shared schema-4 backend. Metadata and supplied processing records remain
+  distinct from verified execution. Existing profiles are not upgraded.
+
+# fgqgis 0.0.0.9016
+
+- Added experimental Record Terrain Source Use, delegating to fluvgeo's schema-3
+  evidence editor. Candidate is the default; unknown source editions stay blank.
+  Saved accounts do not establish source bytes, processing execution or acceptance.
+  Requires a separately qualified compatible runtime; no analyst profile upgrade.
+
+# fgqgis 0.0.0.9015
+
+- Added Record Study Analysis Reference: attributed project-wide choices saved
+  in a new schema-2 context, using the shared fluvgeo backend. Proposed choices
+  remain distinct from records/recollections; no terrain is transformed or accepted.
+  Repeated-run developer qualification passes with the isolated 4.1.0-fg-types1
+  provider correction for mismatched native/Python parameter views. No R values
+  are coerced, and no analyst profile or production installation is upgraded.
+
 # fgqgis 0.0.0.9014
 
 - Review Saved Study Area now offers an optional read-only terrain-reference

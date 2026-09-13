@@ -29,3 +29,8 @@ platforms, or an official plugin release. The cancellation implementation is
 byte-identical to its separately qualified candidate; that analyst task is not
 reopened. Upstream contribution and maintained-provider adoption remain separate;
 this development correction has not been published or deployed.
+
+The later [4.1.0-fg-types1 candidate](../r-provider-parameter-types/README.md)
+inherits this string serializer unchanged and adds a separate native/Python
+parameter-view guard. Use its qualification record for the current repeated
+analysis-reference workflow; this earlier text-only record remains historical.

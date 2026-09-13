@@ -71,9 +71,58 @@ dependency. Only this reviewer changes; previous analyst profiles and production
 runtimes remain unchanged. The shared source-to-derivative persistence design is
 the next backend gap, not an additional requirement for this review checkbox.
 The bounded review option is developer-qualified; no repeat runtime-discovery or
-cancellation trial is needed. Next develop explicit, attributed persistence of
-analysis-reference choices through the shared backend, keeping source declarations
-and actual transformation evidence separate. This is not automatic metadata recovery.
+cancellation trial is needed. The shared backend now implements explicit,
+attributed analysis-reference choices in new schema-2 context snapshots, keeping
+source declarations and actual transformation evidence separate. The
+[Record Study Analysis Reference form](../features/record-analysis-reference.md)
+now exposes this backend. The intermittent pre-R parameter-type defect is resolved
+for this bounded developer workflow by the isolated 4.1.0-fg-types1 provider
+correction: two complete eight-case replays agree with direct R, including one
+that corrects real native/Python type disagreements. See the feature record for
+evidence and limits. No repeat analyst test or automatic profile upgrade is needed
+to close this developer blocker. Old contexts stay schema 1; older installed backends
+deliberately reject schema 2. No production/analyst profile has been upgraded.
+This is not automatic metadata recovery. The shared-backend source-to-derivative
+evidence binding must distinguish a discovered
+catalog candidate from a supported source association and an actually performed
+preparation step. Do not infer archived lineage, turn a project choice into a
+file declaration, or add a QGIS-only provenance model.
+
+The shared backend now implements the first
+[terrain source-use evidence binding](../../../fluvgeo/dev/schemas/terrain-source-use.md)
+in development 2026.09.13.9016: candidates, attributed use accounts and rejections
+pin inventoried terrain fingerprints in schema-3 contexts. This is not complete
+source-asset/processing lineage. The thin
+[Record Terrain Source Use form](../features/record-terrain-source.md) is now
+implemented and developer-qualified in a NEW isolated compatible runtime. All
+nine actual QGIS cases and direct-R comparisons pass, including preservation by
+ordinary editing and review. Older backends reject schema 3; the existing analyst
+profile and qualified schema-2 trial library remain unchanged. The subsequent
+shared backend now [retains selected supporting metadata and processing records](../../../fluvgeo/dev/schemas/retained-terrain-evidence.md)
+in schema-4 snapshots, checking copy integrity without inferring execution. The
+[Retain Terrain Evidence form](../features/retain-terrain-evidence.md) now exposes
+this operation in a NEW compatible runtime: eleven actual QGIS cases and direct-R
+comparisons pass. Existing 9016 libraries cannot read schema 4 and are not upgraded. Real archive recovery,
+source-product/recipe modeling, analyst usability and runtime promotion remain
+separate from synthetic testing.
+
+The shared schema-5 [preparation account model](../../../fluvgeo/dev/schemas/terrain-processing-accounts.md)
+now records ordered, attributed steps with explicit unknowns. The new
+[Document Past Terrain Processing form](../features/record-terrain-preparation.md)
+adds CSV transport and a blank template, not a second provenance validator.
+It is developer-qualified in a NEW compatible runtime: eleven actual QGIS cases
+and direct-R comparisons pass. The returned analyst run preserves inputs and
+saves the account correctly. CSV editing and form layout are accepted; purpose
+clarity was not. The help and packaged guide now explain optional past-work
+recovery, free-text operations and the distinction from a future-work checklist.
+No repeat analyst trial is required. Existing profiles remain frozen.
+
+Next prioritize actual user-facing processing with automatic capture of observed
+inputs, parameters and outputs in the shared backend, rather than asking analysts
+to retype new-tool history. Select and qualify one bounded operation first; its
+scientific method is not chosen by this account table. Normalized product linkage
+and execution records remain separate from retrospective accounts. Do not invent
+an operation vocabulary or claim this clarification implements execution.
 
 The [one-edit analyst return](../features/review-study-area.md#analyst-editor-return-2026-09-10)
 passes technical review: the requested name is exact, blank ADD_NOTE preserves

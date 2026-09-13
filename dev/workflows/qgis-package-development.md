@@ -70,6 +70,13 @@ separate QGIS qualification in the [boundary review](../architecture/qgis-r-boun
 Record runtime versions and reviewed outputs before offering an installation
 procedure. Never configure the provider to scan tests or the repository root.
 
+For repeated analysis-reference editing, use the isolated 4.1.0-fg-types1
+[parameter-view candidate procedure](../patches/r-provider-parameter-types/README.md).
+It stages a hash-pinned copy, tests exact native-definition reconstruction and
+runs the full workflow against direct R. Retain intended-error checks: an arbitrary
+R failure is not evidence that an invalid request was correctly refused. Never
+change an existing analyst profile as a side effect of developer qualification.
+
 ## Foundation verification (2026-09-07)
 
 - R 4.6.0; usethis 3.2.1, testthis 1.1.1, testthat 3.3.2, sf 1.1.2,
