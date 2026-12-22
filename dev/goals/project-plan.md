@@ -1,5 +1,25 @@
 # Project plan
 
+## Current owner direction — reviewed 2026-12-22
+
+Keep the proposed clipping form on hold. The initial owner-led
+[charrette](../../../FG-architecture/dev/features/toolbox-redesign-charrette.md)
+and [ADR-0007](../../../FG-architecture/dev/decisions/adr-0007-owner-led-toolbox-redesign.md)
+were refined by [ADR-0009](../../../FG-architecture/dev/decisions/adr-0009-stepwise-open-source-workflow-migration.md):
+FG Studio now proves owner-approved reusable fluvgeo replacements while this
+client retains its own qualified scope. Do not restart the initial charrette,
+infer client parity or expose an unapproved replacement merely because backend
+implementation exists. Keep production ArcGIS and both manuals aligned.
+
+The first design workflow was **Shiny: start a new project**, with QGIS tool views
+designed alongside its minimal-input steps using the shared fluvgeo backend.
+See [ADR-0008](../../../FG-architecture/dev/decisions/adr-0008-shiny-led-new-project-design.md).
+Design forward to existing FG capabilities; do not assume one QGIS form per Shiny
+screen. Production ArcGIS remains intact, with common-backend/manual convergence
+deferred. Follow the [current FG Studio plan](../../../fgstudio/dev/goals/project-plan.md)
+for its accepted and parked boundaries; neither that plan nor this clarification
+authorizes another QGIS implementation slice.
+
 ## Outcome
 
 Provide an incremental, open-source QGIS desktop workflow using the same fluvgeo

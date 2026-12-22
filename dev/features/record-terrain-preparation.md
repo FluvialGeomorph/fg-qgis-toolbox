@@ -106,7 +106,7 @@ hashes were rechecked unchanged. No package R API changed, so no roxygen generat
 was required. fluvgeo changes in this increment are documentation only. No commit,
 production deployment or existing analyst-runtime upgrade was performed.
 
-## Analyst return and clarification — 2026-09-13
+## Analyst return and clarification 2026-09-13
 
 Verified from `analyst-trial/`: the saved account contains the two CSV rows in
 order, basis PROJECT_RECORD, claim `example-source`, evidence `example-note`,

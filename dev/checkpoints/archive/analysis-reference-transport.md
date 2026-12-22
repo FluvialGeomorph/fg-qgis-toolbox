@@ -15,7 +15,7 @@ isolated 4.1.0-fg-types1 candidate. Native QGIS definitions remained correct but
 their Python classes sometimes disagreed, producing incorrect provider dispatch.
 Exact native-definition reconstruction corrects that boundary without coercing
 values. The underlying binding/runtime mechanism remains unknown. See the
-[feature evidence and limits](../../features/record-analysis-reference.md#local-blocker-resolution--2026-09-13).
+[feature evidence and limits](../../features/record-analysis-reference.md#local-blocker-resolution-2026-09-13).
 
 ## Completed
 

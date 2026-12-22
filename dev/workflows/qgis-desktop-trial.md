@@ -5,7 +5,7 @@
 **Closed; no further analyst action.** The returned context/report match the
 supplied CSV and preserve earlier inputs. CSV editing and form layout are accepted;
 the analyst's purpose/vocabulary questions prompted clearer help and a packaged
-field guide. See [the return findings](../features/record-terrain-preparation.md#analyst-return-and-clarification--2026-09-13).
+field guide. See [the return findings](../features/record-terrain-preparation.md#analyst-return-and-clarification-2026-09-13).
 The [original trial instructions](terrain-preparation-analyst-trial.md) and earlier
 trials below are history, not additional assignments. No real archive lineage
 was tested and the frozen trial runtime has not been upgraded.

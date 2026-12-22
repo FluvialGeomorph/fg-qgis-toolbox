@@ -3,7 +3,7 @@
 **Closed on return, 2026-09-13. No repeat run or table edit is requested.**
 The analyst accepts the layout and CSV mechanism; questions about purpose and
 vocabulary are addressed in the [new field guide](../../inst/templates/terrain-preparation-guide.md).
-The [return review](../features/record-terrain-preparation.md#analyst-return-and-clarification--2026-09-13)
+The [return review](../features/record-terrain-preparation.md#analyst-return-and-clarification-2026-09-13)
 separates verified output from usability findings. Instructions below preserve
 the original test, not a current assignment. The trial keeps its old display name.
 

@@ -114,7 +114,7 @@ including the aborted replays. `runtime-packages-final.json` identifies the
 current private library; the earlier inventory records its initial backend.
 No production or prior analyst runtime was changed by that investigation.
 
-## Local blocker resolution — 2026-09-13
+## Local blocker resolution 2026-09-13
 
 **Verified:** native QGIS types remained correct while their Python parameter
 classes sometimes disagreed; provider dispatch then chose the wrong conversion.

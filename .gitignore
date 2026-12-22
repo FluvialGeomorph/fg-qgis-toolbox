@@ -4,3 +4,5 @@
 dev/local-library/
 dev/check-output/
 dev/scripts/__pycache__/
+/dev-spec/
+/spec-book/.quarto/
